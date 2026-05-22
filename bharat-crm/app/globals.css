@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-orange: #FF6B3D;
+  --dark-navy: #1E2E3D;
+  --blue-accent: #0085A1;
+  --page-bg: #F4F7FA;
+  --card-bg: #FFFFFF;
+  --border: #DDE2EC;
+  --success: #00B69B;
+  --warning: #F5BE5E;
+  --danger: #F04E55;
+  --ai-purple: #7B61FF;
+  --india-saffron: #FF9933;
+  --text-primary: #1E2E3D;
+  --text-secondary: #516F90;
+  --text-placeholder: #99ACC2;
+  --text-disabled: #B8C4D0;
+  --radius: 0.5rem;
+  /* Safe areas for notch/home-indicator phones */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+* { box-sizing: border-box; padding: 0; margin: 0; }
+
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: #F4F7FA;
+  /* Prevent text size adjust on orientation change */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #1E2E3D;
+  /* Smooth scrolling on iOS */
+  -webkit-overflow-scrolling: touch;
+}
+
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-lexend), sans-serif; }
+
+/* ─── Touch improvements ─────────────────────────────── */
+/* Minimum 44px tap targets on mobile */
+@media (max-width: 1023px) {
+  button, a, [role="button"] {
+    min-height: 36px;
+  }
+  input, select, textarea {
+    font-size: 16px !important; /* Prevent iOS zoom on focus */
+  }
+}
+
+/* Active state feedback on mobile */
+@media (hover: none) {
+  button:active, a:active { opacity: 0.75; transition: opacity 0.1s; }
+}
+
+/* ─── Scrollbar (desktop only) ───────────────────────── */
+@media (min-width: 1024px) {
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #F4F7FA; }
+  ::-webkit-scrollbar-thumb { background: #DDE2EC; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #99ACC2; }
+}
+
+/* Hide scrollbar on mobile overflow-x areas */
+.scroll-x-hide::-webkit-scrollbar { display: none; }
+.scroll-x-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─── Bottom Nav safe area ───────────────────────────── */
+.bottom-nav-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 8px), 8px);
+}
+
+/* ─── Stage badges ───────────────────────────────────── */
+.stage-new    { background: #EEF0F3; color: #516F90; }
+.stage-called { background: #E0F4FF; color: #0085A1; }
+.stage-warm   { background: #FFF5D6; color: #9B6A00; }
+.stage-hot    { background: #FFF0EC; color: #FF6B3D; }
+.stage-won    { background: #D4F5F0; color: #006B5A; }
+.stage-lost   { background: #FFE0E1; color: #B30000; }
+
+.ai-score-badge { background: #EDE8FF; color: #7B61FF; }
+.source-tag { background: #F0F4FF; color: #0085A1; border: 1px solid #C5D5FF; }
+
+/* ─── Line clamp ─────────────────────────────────────── */
+.line-clamp-1 {
+  display: -webkit-box; -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical; overflow: hidden;
+}
+.line-clamp-2 {
+  display: -webkit-box; -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* ─── Shimmer ────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 37%, #f0f0f0 63%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+/* ─── Pulse dot (overdue) ────────────────────────────── */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+.pulse-dot { animation: pulse-dot 1.5s ease-in-out infinite; }
+
+/* ─── Swipe hint on mobile lead cards ───────────────── */
+@keyframes swipe-hint {
+  0%   { transform: translateX(0); }
+  30%  { transform: translateX(-8px); }
+  60%  { transform: translateX(0); }
+  100% { transform: translateX(0); }
+}
+
+/* ─── Mobile card shadows ────────────────────────────── */
+@media (max-width: 1023px) {
+  .mobile-card {
+    border-radius: 12px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+  }
+}
+
+/* ─── Sticky bottom bar ──────────────────────────────── */
+.sticky-action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding-bottom: max(env(safe-area-inset-bottom, 12px), 12px);
+  background: white;
+  border-top: 1px solid #DDE2EC;
+  z-index: 40;
+}
+@media (min-width: 1024px) {
+  .sticky-action-bar {
+    position: static;
+    padding-bottom: 0;
+    border: none;
+    background: transparent;
+  }
+}
+
+/* ─── Mobile form inputs ─────────────────────────────── */
+.mobile-input {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 16px;
+  width: 100%;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  background: white;
+  color: var(--text-primary);
+}
+.mobile-input:focus {
+  outline: none;
+  border-color: var(--brand-orange);
+  box-shadow: 0 0 0 3px rgba(255,107,61,0.12);
+}
+.mobile-input::placeholder { color: var(--text-placeholder); }
+
+/* ─── Safe area top bar ──────────────────────────────── */
+.top-bar-safe {
+  padding-top: max(env(safe-area-inset-top, 0px), 0px);
+}
